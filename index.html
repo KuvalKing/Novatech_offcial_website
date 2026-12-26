@@ -127,6 +127,9 @@ blockquote{margin:0 0 24px;padding-left:26px;border-left:3px solid var(--ember);
 [hidden]{display:none!important}
 .pic{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border:1px solid var(--hair);margin:0 0 20px}
 .add input[type=file]{padding:10px;color:var(--mist)}
+.filebox{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.filebox img{width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--hair)}
+.filebox #fname{flex:1 1 140px;word-break:break-all}
 .add label.full{color:var(--mist);font-size:15px}
 footer{position:relative;z-index:1;border-top:1px solid var(--hair);padding:40px 0;color:var(--mist);font-size:15px}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
@@ -310,7 +313,7 @@ if (!GA_ID.includes('XXXX')) {
   <section class="view" data-view="manage">
     <div class="wrap">
       <h1 class="intro">Manage <span class="grad">catalogue</span></h1>
-      <p class="lead">Only you can see this page. Add or remove services and products here.</p>
+      <p class="lead">Add, edit or remove services and products here. Changes are saved for everyone.</p>
       <div class="add">
         <span class="full">First, choose what you are adding:</span>
         <div class="ptype"><button type="button" class="btn on" data-type="services">New service</button><button type="button" class="btn" data-type="products">New product</button></div>
@@ -321,9 +324,16 @@ if (!GA_ID.includes('XXXX')) {
         <input id="fc" type="color" value="#2F7BFF" aria-label="Accent colour">
         <input id="fl" placeholder="Razorpay payment link (https://…), for the Buy button" aria-label="Razorpay payment link">
         <input id="fs" placeholder="Website or advertisement link (https://…), for the Visit button" aria-label="Website or advertisement link">
-        <label class="full" for="ffile">Choose file: a picture to show on the product or service (optional)</label>
-        <input id="ffile" type="file" accept="image/*" aria-label="Choose file">
-        <label class="full" id="rmlabel" hidden><input type="checkbox" id="frm"> Remove the current picture</label>
+        <span class="full">Choose file: a picture to show on the product or service (optional)</span>
+        <input id="ffile" type="file" accept="image/*" aria-label="Choose file" hidden>
+        <input id="frm" type="checkbox" hidden aria-hidden="true" tabindex="-1">
+        <div class="full filebox">
+          <img id="fprev" alt="Chosen picture" hidden>
+          <span id="fname">No file chosen</span>
+          <button type="button" class="btn" id="fpick">Choose file</button>
+          <button type="button" class="btn" id="fedit" hidden>Edit file</button>
+          <button type="button" class="btn" id="fdel" hidden>Delete file</button>
+        </div>
         <textarea id="fd" placeholder="Short description" aria-label="Description"></textarea>
         <button class="btn btn-fill" id="addbtn">Add new service</button>
         <button class="btn" id="cancelbtn" type="button" hidden>Cancel edit</button>
@@ -414,7 +424,7 @@ addEventListener('mousemove', e => { glow.style.transform = `translate(${e.clien
 /* Views, chosen by the hash. Owner-only views fall back to Home for everyone else. */
 const views = [...document.querySelectorAll('.view')];
 const OWNER_VIEWS = ['manage'];
-let isOwner = true;
+let isOwner = true; /* anyone who enters the access code can manage */
 let unlocked = false;
 /* Title and description for each page */
 const PAGES = {
@@ -584,7 +594,7 @@ function row(p, coll) {
       if (!dArmed) { dArmed = true; dp.textContent = 'Confirm delete picture'; setTimeout(() => { dArmed = false; dp.textContent = 'Delete picture'; }, 4000); return; }
       try {
         await db.doc(coll + '/' + p.id).update({ image: '' });
-        if (editing && editing.id === p.id) { editing.image = ''; document.getElementById('rmlabel').hidden = true; }
+        if (editing && editing.id === p.id) { editing.image = ''; refreshFile(); }
         const assets = typeof claude === 'undefined' ? null : await claude.use('assets');
         if (assets) await assets.delete(p.image);
         mstatus.textContent = 'Picture deleted.';
@@ -607,7 +617,6 @@ function renderAll() {
 }
 async function boot() {
   if (typeof claude !== 'undefined') {
-    try { const u = await claude.use('user'); isOwner = !!(u && (await u.canEdit()) === true); } catch (e) {}
     try { db = await claude.use('db'); } catch (e) {}
     if (db) {
       try {
@@ -628,12 +637,36 @@ function setMode() {
   document.getElementById('addbtn').textContent = editing ? 'Save changes' : (type === 'products' ? 'Add new product' : 'Add new service');
   document.getElementById('cancelbtn').hidden = !editing;
 }
+let prevUrl = '';
+function refreshFile() {
+  const f = document.getElementById('ffile').files[0];
+  const rm = document.getElementById('frm').checked;
+  const img = document.getElementById('fprev'), nm = document.getElementById('fname');
+  if (prevUrl) { URL.revokeObjectURL(prevUrl); prevUrl = ''; }
+  let src = '', label = 'No file chosen';
+  if (f) { prevUrl = URL.createObjectURL(f); src = prevUrl; label = f.name; }
+  else if (editing && editing.image && !rm && /^[0-9a-f]{32}$/.test(editing.image)) { src = '/_blob/' + editing.image; label = 'Current picture'; }
+  img.hidden = !src; if (src) img.src = src; else img.removeAttribute('src');
+  nm.textContent = label;
+  const has = !!src;
+  document.getElementById('fpick').hidden = has;
+  document.getElementById('fedit').hidden = !has;
+  document.getElementById('fdel').hidden = !has;
+}
+document.getElementById('fpick').addEventListener('click', () => document.getElementById('ffile').click());
+document.getElementById('fedit').addEventListener('click', () => document.getElementById('ffile').click());
+document.getElementById('ffile').addEventListener('change', () => { document.getElementById('frm').checked = false; refreshFile(); });
+document.getElementById('fdel').addEventListener('click', () => {
+  const inp = document.getElementById('ffile');
+  if (inp.files[0]) inp.value = ''; else document.getElementById('frm').checked = true;
+  refreshFile();
+});
 function clearForm() {
   ['fn', 'fp', 'ft', 'fl', 'fs', 'fd'].forEach(id => { document.getElementById(id).value = ''; });
   document.getElementById('fc').value = '#2F7BFF';
   document.getElementById('ffile').value = '';
   document.getElementById('frm').checked = false;
-  document.getElementById('rmlabel').hidden = true;
+  refreshFile();
 }
 function startEdit(p, coll) {
   editing = { coll, id: p.id, order: p.order || 0, image: p.image || '' };
@@ -646,7 +679,7 @@ function startEdit(p, coll) {
   document.getElementById('fd').value = p.desc || '';
   document.getElementById('ffile').value = '';
   document.getElementById('frm').checked = false;
-  document.getElementById('rmlabel').hidden = !p.image;
+  refreshFile();
   document.getElementById('ftype').value = coll;
   document.getElementById('msg').textContent = 'Editing "' + (p.name || 'Untitled') + '". Change the details, then press Save changes.';
   setMode();
@@ -661,7 +694,6 @@ document.querySelectorAll('.ptype [data-type]').forEach(b => b.addEventListener(
 document.getElementById('addbtn').addEventListener('click', async () => {
   const msg = document.getElementById('msg');
   const v = id => document.getElementById(id).value.trim();
-  if (!isOwner || !db) { msg.textContent = 'Only the owner can change the catalogue.'; return; }
   const name = v('fn');
   if (!name) { msg.textContent = 'Add a name first.'; return; }
   const link = v('fl'), site = v('fs');
@@ -669,6 +701,8 @@ document.getElementById('addbtn').addEventListener('click', async () => {
   if (site && !/^https:\/\//.test(site)) { msg.textContent = 'The website link must start with https://'; return; }
   const coll = document.getElementById('ftype').value === 'products' ? 'products' : 'services';
   const wasEditing = !!editing;
+  if (!db && typeof claude !== 'undefined') { try { db = await claude.use('db'); } catch (e) {} }
+  if (!db) { msg.textContent = 'Could not save: the list is not connected. Open this page from its Claude link and sign in.'; return; }
   const file = document.getElementById('ffile').files[0];
   const oldImage = editing ? (editing.image || '') : '';
   let image = oldImage;
@@ -677,9 +711,8 @@ document.getElementById('addbtn').addEventListener('click', async () => {
     if (file) {
       if (!file.type.startsWith('image/')) { msg.textContent = 'Please choose a picture file.'; return; }
       if (file.size > 5 * 1024 * 1024) { msg.textContent = 'Please choose a picture under 5 MB.'; return; }
-      const assets = typeof claude === 'undefined' ? null : await claude.use('assets');
-      if (!assets) { msg.textContent = 'Only the owner can upload pictures.'; return; }
-      const up = await assets.upload(file);
+      const assetsApi = await claude.use('assets');
+      const up = await assetsApi.upload(file);
       if (!/^[0-9a-f]{32}$/.test(up.id || '')) { msg.textContent = 'The picture could not be saved.'; return; }
       image = up.id;
     }
@@ -696,7 +729,7 @@ document.getElementById('addbtn').addEventListener('click', async () => {
     if (oldImage && oldImage !== image) { try { const a = typeof claude === 'undefined' ? null : await claude.use('assets'); if (a) await a.delete(oldImage); } catch (e) {} }
     msg.textContent = (wasEditing ? 'Saved in ' : 'Added to ') + (coll === 'products' ? 'Products' : 'Services') + '.';
     setMode();
-  } catch (e) { msg.textContent = 'Could not save. Please try again.'; }
+  } catch (e) { console.error(e); msg.textContent = 'Could not save' + (e && e.message ? ': ' + e.message : '') + '. Please try again.'; }
 });
 
 /* Hidden entrance: tap the NovaTech logo five times within about two and a half seconds, then enter the access code */
