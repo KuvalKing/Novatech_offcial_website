@@ -127,6 +127,8 @@ blockquote{margin:0 0 24px;padding-left:26px;border-left:3px solid var(--ember);
 [hidden]{display:none!important}
 .pic{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border:1px solid var(--hair);margin:0 0 20px}
 .add input[type=file]{padding:10px;color:var(--mist)}
+.xf[hidden]{display:none!important}
+.faqcat{font-size:clamp(24px,3vw,34px);margin:56px 0 12px}
 .filebox{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 .filebox img{width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--hair)}
 .filebox #fname{flex:1 1 140px;word-break:break-all}
@@ -178,6 +180,7 @@ if (!GA_ID.includes('XXXX')) {
       <a href="#services" data-v="services">Services</a>
       <a href="#vision" data-v="vision">Vision</a>
       <a href="#what-we-do" data-v="what-we-do">What we do</a>
+      <a href="#faq" data-v="faq">FAQ</a>
     </div>
     <a class="btn btn-fill btn-enq" data-wa="Hi, I am interested in NovaTech">Enquire</a>
   </div>
@@ -281,6 +284,7 @@ if (!GA_ID.includes('XXXX')) {
       <div class="svc"><h3>Custom AI solutions and agents</h3><p>Autonomous AI agents and workflow automation for support, sales and analytics.</p><ul><li>Autonomous AI conversational agents</li><li>Workflow automation and bot pipelines</li><li>Custom LLM and data integration</li></ul></div>
       <div class="svc"><h3>Python and AI education</h3><p>Hands-on classes in Python, machine learning fundamentals and practical AI tools.</p><ul><li>Python coding bootcamps and classes</li><li>Practical AI acceleration workshops</li><li>Skill development for future tech</li></ul></div>
       <div class="svc"><h3>Creative banner and graphic editing</h3><p>Branding graphics, campaign banners, UI graphics, and photo and video editing.</p><ul><li>High-converting promotional banner design</li><li>UI and media editing</li><li>Social media brand identity kits</li></ul></div>
+      <div id="wwdlist" style="display:contents"></div>
     </div>
   </section>
 
@@ -310,24 +314,101 @@ if (!GA_ID.includes('XXXX')) {
     </div>
   </section>
 
+  <section class="view" data-view="faq">
+    <div class="wrap">
+      <h1 class="intro">Frequently asked <span class="grad">questions</span></h1>
+      <p class="lead">Answers about our websites, apps, AI agents, design work and training. Can't find yours? Message us on WhatsApp.</p>
+      <h2 class="faqcat">General</h2>
+      <div class="faq">
+        <details open><summary>What does NovaTech do?</summary><p>We build websites, web apps and mobile apps, create custom AI agents and automations, design banners and graphics, and teach Python and practical AI.</p></details>
+        <details><summary>Where is NovaTech based?</summary><p>We are based in Mumbai, Maharashtra, and work with clients remotely as well.</p></details>
+        <details><summary>How do I get started?</summary><p>Message us on WhatsApp or use the contact form. Tell us what you need and we reply with next steps.</p></details>
+        <details><summary>Do you work with small businesses and individuals?</summary><p>Yes. We take on projects for individuals, students, start-ups and established businesses.</p></details>
+        <details><summary>How do we communicate during a project?</summary><p>Mostly on WhatsApp, email and calls. We share progress as the work moves along so you always know where things stand.</p></details>
+        <details><summary>Do you sign an agreement before starting?</summary><p>We agree the scope, timeline and cost with you in writing before the work begins, so both sides know what to expect.</p></details>
+        <details><summary>How does payment work?</summary><p>We agree payment terms with you when we confirm the project. Ready-made products and courses can be bought directly through the Buy button on their card.</p></details>
+      </div>
+      <h2 class="faqcat">Websites</h2>
+      <div class="faq">
+        <details><summary>How long does a website take?</summary><p>It depends on the number of pages and features. We agree a timeline with you once we have your requirements.</p></details>
+        <details><summary>Will my website work on phones?</summary><p>Yes. Every site we build is responsive, so it works on phones, tablets and computers.</p></details>
+        <details><summary>Can I update my website content myself?</summary><p>We can discuss an editable setup when we plan your project, so you can change text, images and listings without writing code.</p></details>
+        <details><summary>Do you help with the domain and hosting?</summary><p>Yes. We can guide you through choosing a domain and hosting, and set up the site so it goes live properly.</p></details>
+        <details><summary>Does my website include the basics for search?</summary><p>Yes. Our websites include a unique page title and description, a preview image for sharing, a sitemap, a robots file and analytics.</p></details>
+        <details><summary>Can you redesign my existing website?</summary><p>Yes. Share your current site and tell us what you want to improve, and we will propose a refreshed design.</p></details>
+        <details><summary>Can you add a contact form, WhatsApp button or online payments?</summary><p>Yes. We can connect enquiry forms, WhatsApp chat buttons and payment links to your site.</p></details>
+        <details><summary>Do you offer support after the website goes live?</summary><p>Yes. Tell us what kind of ongoing help you need, such as updates or fixes, and we will agree it with you.</p></details>
+      </div>
+      <h2 class="faqcat">Mobile and web apps</h2>
+      <div class="faq">
+        <details><summary>What kinds of apps do you build?</summary><p>We build web apps and mobile apps for Android and iOS, from simple tools to apps with user accounts, databases and payments.</p></details>
+        <details><summary>Do you build for both Android and iPhone?</summary><p>Yes. We build cross-platform apps that run on both Android and iOS.</p></details>
+        <details><summary>I only have an idea. Can you still help?</summary><p>Yes. We help turn the idea into a clear feature list and a simple first version you can test with real users.</p></details>
+        <details><summary>How do you decide the cost of an app?</summary><p>The cost depends on the features, screens and integrations you need. We give you a quote after we understand your requirements.</p></details>
+        <details><summary>Can the app connect to my existing systems?</summary><p>Yes. We build custom APIs and integrate your app with other tools and services you already use.</p></details>
+        <details><summary>Will I own the app and its code?</summary><p>Ownership is agreed with you before the project starts, so it is clear from the beginning.</p></details>
+        <details><summary>Do you help publish the app on the Play Store and App Store?</summary><p>Yes. We can guide you through preparing and submitting the app to the stores.</p></details>
+        <details><summary>Can you add features or fix problems after launch?</summary><p>Yes. We can keep improving the app with new features, fixes and updates as your needs grow.</p></details>
+      </div>
+      <h2 class="faqcat">AI agents and automation</h2>
+      <div class="faq">
+        <details><summary>What is a custom AI agent?</summary><p>It is an AI assistant built for your business. It can answer customer questions, handle routine tasks and work with your data.</p></details>
+        <details><summary>What can an AI agent do for my business?</summary><p>It can support customers, qualify sales leads, answer common questions, summarise information and automate repetitive work.</p></details>
+        <details><summary>Can the AI agent answer using my own information?</summary><p>Yes. We connect it to your documents and data so its answers are based on your business.</p></details>
+        <details><summary>Can you automate repetitive tasks in my workflow?</summary><p>Yes. We build workflow automations and bot pipelines that take care of routine steps for you.</p></details>
+        <details><summary>Can the AI agent talk to customers on WhatsApp or my website?</summary><p>We can connect agents to channels such as your website and messaging apps. Tell us where your customers are and we will plan it.</p></details>
+        <details><summary>Is my business data kept private?</summary><p>We discuss how your data is handled and who can see it when we plan the project, before anything is connected.</p></details>
+        <details><summary>Do I need technical knowledge to use an AI agent?</summary><p>No. We set it up for you and show you how to use it.</p></details>
+      </div>
+      <h2 class="faqcat">Banner and graphic design</h2>
+      <div class="faq">
+        <details><summary>What design work do you do?</summary><p>We design promotional banners, social media graphics, branding material and UI graphics, and we also edit photos and videos.</p></details>
+        <details><summary>Do you design banners for printing?</summary><p>Yes. We design banners and prepare the artwork in the size and format your printer needs. Tell us the size and where it will be printed.</p></details>
+        <details><summary>Can you design a banner for social media or my website?</summary><p>Yes. We create banners sized for social media, advertisements and websites.</p></details>
+        <details><summary>Can you create a logo or a full brand kit?</summary><p>Yes. We create social media brand identity kits with consistent colours, fonts and layouts.</p></details>
+        <details><summary>Can you edit my photos or videos?</summary><p>Yes. We do photo and video editing, such as cleaning up, retouching and preparing content for posting.</p></details>
+        <details><summary>How many changes can I ask for?</summary><p>We agree the number of revision rounds with you before we start, so there are no surprises.</p></details>
+        <details><summary>What do you need from me to start a design?</summary><p>Your text, logo, any images you want to use, the size you need and a few examples of the style you like.</p></details>
+      </div>
+      <h2 class="faqcat">Python and AI training</h2>
+      <div class="faq">
+        <details><summary>Who are the Python classes for?</summary><p>They are for beginners, students and working people who want to learn Python from the basics.</p></details>
+        <details><summary>Do I need any coding experience?</summary><p>No. The bootcamps start from the basics and build up step by step.</p></details>
+        <details><summary>What will I learn in the AI workshops?</summary><p>You will learn how to use practical AI tools and apply them to everyday study and work, with hands-on practice.</p></details>
+        <details><summary>Are the classes hands-on?</summary><p>Yes. The focus is on writing code and using tools yourself, not only listening to lectures.</p></details>
+        <details><summary>Can a company or school book training for its team or students?</summary><p>Yes. Contact us with the group size and topics, and we will plan the training with you.</p></details>
+        <details><summary>How do I join a course?</summary><p>Open the Services page and use the Buy button on the course, or message us on WhatsApp and we will help you enrol.</p></details>
+      </div>
+      <h2 class="faqcat">Products and support</h2>
+      <div class="faq">
+        <details><summary>How do I buy a product or course?</summary><p>Open the Products or Services page and press Buy on the item. You will be taken to a secure payment link.</p></details>
+        <details><summary>What if I have a question before buying?</summary><p>Press Enquire on any item to message us on WhatsApp, and we will answer before you pay.</p></details>
+        <details><summary>How do I reach NovaTech for help?</summary><p>Use the Enquire button, the contact form or WhatsApp, and we will reply as soon as we can.</p></details>
+      </div>
+      <h2 class="faqcat">More questions</h2>
+      <div class="faq"><div id="faqdb" style="display:contents"></div></div>
+      <div class="cta" style="margin-top:56px"><a class="btn btn-fill" data-wa="Hi, I have a question about NovaTech">Ask on WhatsApp</a><a class="btn" href="#contact">Contact us</a></div>
+    </div>
+  </section>
+
   <section class="view" data-view="manage">
     <div class="wrap">
       <h1 class="intro">Manage <span class="grad">catalogue</span></h1>
       <p class="lead">Add, edit or remove services and products here. Changes are saved for everyone.</p>
       <div class="add">
         <span class="full">First, choose what you are adding:</span>
-        <div class="ptype"><button type="button" class="btn on" data-type="services">New service</button><button type="button" class="btn" data-type="products">New product</button></div>
+        <div class="ptype"><button type="button" class="btn on" data-type="services">New service</button><button type="button" class="btn" data-type="products">New product</button><button type="button" class="btn" data-type="faqs">New FAQ</button></div>
         <input type="hidden" id="ftype" value="services">
         <input id="fn" placeholder="Name" aria-label="Name">
-        <input id="fp" placeholder="Price, for example ₹499" aria-label="Price">
-        <input id="ft" placeholder="Tag, for example 4 weeks" aria-label="Tag">
-        <input id="fc" type="color" value="#2F7BFF" aria-label="Accent colour">
-        <input id="fl" placeholder="Razorpay payment link (https://…), for the Buy button" aria-label="Razorpay payment link">
-        <input id="fs" placeholder="Website or advertisement link (https://…), for the Visit button" aria-label="Website or advertisement link">
-        <span class="full">Choose file: a picture to show on the product or service (optional)</span>
+        <input id="fp" class="xf" placeholder="Price, for example ₹499" aria-label="Price">
+        <input id="ft" class="xf" placeholder="Tag, for example 4 weeks" aria-label="Tag">
+        <input id="fc" class="xf" type="color" value="#2F7BFF" aria-label="Accent colour">
+        <input id="fl" class="xf" placeholder="Razorpay payment link (https://…), for the Buy button" aria-label="Razorpay payment link">
+        <input id="fs" class="xf" placeholder="Website or advertisement link (https://…), for the Visit button" aria-label="Website or advertisement link">
+        <span class="full xf">Choose file: a picture to show on the product or service (optional)</span>
         <input id="ffile" type="file" accept="image/*" aria-label="Choose file" hidden>
         <input id="frm" type="checkbox" hidden aria-hidden="true" tabindex="-1">
-        <div class="full filebox">
+        <div class="full filebox xf">
           <img id="fprev" alt="Chosen picture" hidden>
           <span id="fname">No file chosen</span>
           <button type="button" class="btn" id="fpick">Choose file</button>
@@ -400,7 +481,7 @@ if (!GA_ID.includes('XXXX')) {
     <span class="logo" style="font-size:17px">NOVATECH</span>
     <span>Email company.novatech14@gmail.com · WhatsApp +91 89836 93446</span>
     <span>© 2026 NovaTech. All rights reserved.</span>
-    <span class="flinks"><a href="#products">Products</a> · <a href="#services">Services</a> · <a href="#vision">Vision</a> · <a href="#what-we-do">What we do</a> · <a href="#contact">Contact</a> · <a href="#privacy">Privacy policy</a></span>
+    <span class="flinks"><a href="#products">Products</a> · <a href="#services">Services</a> · <a href="#vision">Vision</a> · <a href="#what-we-do">What we do</a> · <a href="#faq">FAQ</a> · <a href="#contact">Contact</a> · <a href="#privacy">Privacy policy</a></span>
   </div>
 </footer>
 
@@ -433,6 +514,7 @@ const PAGES = {
   products: ['Products | NovaTech', 'Ready-made tools from NovaTech that you can buy today.'],
   vision: ['Our vision | NovaTech', 'NovaTech aims to make powerful technology simple to access and to prepare people for an AI-driven future.'],
   'what-we-do': ['What we do | NovaTech', 'Web and mobile apps, custom AI solutions, Python and AI education and creative banner design from NovaTech.'],
+  faq: ['FAQ | NovaTech', 'Answers to common questions about NovaTech websites, mobile apps, AI agents, banner design and Python training.'],
   contact: ['Contact | NovaTech', 'Send NovaTech an enquiry about your project, or reach us on WhatsApp or email.'],
   privacy: ['Privacy policy | NovaTech', 'How NovaTech handles the information you share with us.'],
   thanks: ['Thank you | NovaTech', 'Thanks for getting in touch with NovaTech. We will reply soon.'],
@@ -531,12 +613,13 @@ try {
 /* Services and products come from the artifact database. Everyone can read them; only the owner can change them. */
 const grid = document.getElementById('grid');
 const hgrid = document.getElementById('hgrid');
+const wwdlist = document.getElementById('wwdlist'), faqdb = document.getElementById('faqdb');
 const pgrid = document.getElementById('pgrid');
 const pstatus = document.getElementById('pstatus');
 const hpstatus = document.getElementById('hpstatus');
 const mlist = document.getElementById('mlist');
 const mstatus = document.getElementById('mstatus');
-let db = null, svc = null, prod = null;
+let db = null, svc = null, prod = null, faqs = null;
 const byOrder = (a, b) => (a.order || 0) - (b.order || 0);
 function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
 function tilt(c) {
@@ -546,10 +629,16 @@ function tilt(c) {
   });
   c.addEventListener('mouseleave', () => { c.style.transform = ''; });
 }
+function imgSrc(v) {
+  v = v || '';
+  if (/^[0-9a-f]{32}$/.test(v)) return '/_blob/' + v;
+  if (/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(v)) return v;
+  return '';
+}
 function pic(p) {
-  if (!/^[0-9a-f]{32}$/.test(p.image || '')) return '';
+  if (!imgSrc(p.image)) return '';
   const img = el('img', 'pic');
-  img.src = '/_blob/' + p.image;
+  img.src = imgSrc(p.image);
   img.alt = p.name || '';
   img.loading = 'lazy';
   return img;
@@ -575,7 +664,7 @@ function card(p) {
 }
 function row(p, coll) {
   const r = el('div', 'mrow');
-  const info = el('div', '', (coll === 'products' ? 'Product: ' : 'Service: ') + (p.name || 'Untitled') + (p.price ? ' · ' + p.price : ''));
+  const info = el('div', '', (coll === 'products' ? 'Product: ' : coll === 'faqs' ? 'FAQ: ' : 'Service: ') + (p.name || 'Untitled') + (p.price ? ' · ' + p.price : ''));
   const acts = el('div', 'acts');
   const edit = el('button', 'btn', 'Edit'); edit.type = 'button';
   edit.addEventListener('click', () => startEdit(p, coll));
@@ -587,7 +676,7 @@ function row(p, coll) {
     catch (e) { mstatus.textContent = 'Could not delete. Please try again.'; }
   });
   acts.append(edit, del);
-  if (/^[0-9a-f]{32}$/.test(p.image || '')) {
+  if (imgSrc(p.image)) {
     const dp = el('button', 'btn', 'Delete picture'); dp.type = 'button';
     let dArmed = false;
     dp.addEventListener('click', async () => {
@@ -595,8 +684,7 @@ function row(p, coll) {
       try {
         await db.doc(coll + '/' + p.id).update({ image: '' });
         if (editing && editing.id === p.id) { editing.image = ''; refreshFile(); }
-        const assets = typeof claude === 'undefined' ? null : await claude.use('assets');
-        if (assets) await assets.delete(p.image);
+        if (/^[0-9a-f]{32}$/.test(p.image) && typeof claude !== 'undefined') { const assets = await claude.use('assets'); await assets.delete(p.image); }
         mstatus.textContent = 'Picture deleted.';
       } catch (e) { mstatus.textContent = 'Could not delete the picture. Please try again.'; }
     });
@@ -606,22 +694,64 @@ function row(p, coll) {
   return r;
 }
 function renderAll() {
-  const sv = svc || [], pr = prod || [];
+  const sv = svc || [], pr = prod || [], fq = faqs || [];
   grid.replaceChildren(...sv.map(card));
   hgrid.replaceChildren(...sv.map(card));
   pgrid.replaceChildren(...pr.map(card));
-  mlist.replaceChildren(...pr.map(p => row(p, 'products')), ...sv.map(p => row(p, 'services')));
+  wwdlist.replaceChildren(...sv.map(p => { const d = el('div', 'svc'); d.append(el('h3', '', p.name || 'Untitled'), el('p', '', p.desc || '')); const meta = [p.tag, p.price].filter(Boolean).join(' · '); if (meta) d.append(el('p', 'tag', meta)); const im = pic(p); if (im) d.append(im); return d; }));
+  faqdb.replaceChildren(...fq.map(p => { const d = document.createElement('details'); d.append(el('summary', '', p.name || 'Untitled'), el('p', '', p.desc || '')); return d; }));
+  mlist.replaceChildren(...pr.map(p => row(p, 'products')), ...sv.map(p => row(p, 'services')), ...fq.map(p => row(p, 'faqs')));
   pstatus.textContent = svc === null ? 'Loading services…' : (sv.length ? '' : 'No services yet.');
   hpstatus.textContent = prod === null ? 'Loading products…' : (pr.length ? '' : 'No products yet.');
-  mstatus.textContent = (svc === null || prod === null) ? 'Loading…' : ((sv.length + pr.length) ? '' : 'Nothing added yet.');
+  mstatus.textContent = (svc === null || prod === null || faqs === null) ? 'Loading…' : ((sv.length + pr.length + fq.length) ? '' : 'Nothing added yet.');
+}
+/* Saves in this browser when the page is not opened from its Claude link */
+function makeLocalDb() {
+  const KEY = 'novatech-catalogue-v1', subs = {};
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
+  const save = d => localStorage.setItem(KEY, JSON.stringify(d));
+  const emit = c => (subs[c] || []).forEach(f => f(snapOf(c)));
+  const snapOf = c => { const d = load()[c] || {}; return { docs: Object.keys(d).map(id => ({ id, data: () => d[id] })) }; };
+  return {
+    local: true,
+    collection: c => ({ onSnapshot: f => { (subs[c] = subs[c] || []).push(f); f(snapOf(c)); } }),
+    doc: path => {
+      const [c, id] = path.split('/');
+      const write = fn => { const d = load(); d[c] = d[c] || {}; fn(d[c]); save(d); emit(c); };
+      return {
+        set: async data => write(x => { x[id] = data; }),
+        update: async data => write(x => { x[id] = Object.assign({}, x[id], data); }),
+        delete: async () => write(x => { delete x[id]; })
+      };
+    }
+  };
+}
+function fileToDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => {
+      const k = Math.min(1, 900 / Math.max(im.width, im.height));
+      const cv = document.createElement('canvas');
+      cv.width = Math.max(1, Math.round(im.width * k)); cv.height = Math.max(1, Math.round(im.height * k));
+      cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
+      URL.revokeObjectURL(url);
+      resolve(cv.toDataURL('image/jpeg', 0.82));
+    };
+    im.onerror = () => { URL.revokeObjectURL(url); reject(new Error('That picture could not be read')); };
+    im.src = url;
+  });
 }
 async function boot() {
   if (typeof claude !== 'undefined') {
     try { db = await claude.use('db'); } catch (e) {}
+  }
+  if (!db) { try { db = makeLocalDb(); } catch (e) { db = null; } }
+  {
     if (db) {
       try {
         db.collection('services').onSnapshot(snap => { svc = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort(byOrder); renderAll(); });
         db.collection('products').onSnapshot(snap => { prod = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort(byOrder); renderAll(); });
+        db.collection('faqs').onSnapshot(snap => { faqs = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort(byOrder); renderAll(); });
       } catch (e) { pstatus.textContent = 'Could not load the list.'; }
     } else {
       pstatus.textContent = 'Could not connect to the list.';
@@ -634,7 +764,13 @@ let editing = null;
 function setMode() {
   const type = document.getElementById('ftype').value;
   document.querySelectorAll('.ptype [data-type]').forEach(x => x.classList.toggle('on', x.dataset.type === type));
-  document.getElementById('addbtn').textContent = editing ? 'Save changes' : (type === 'products' ? 'Add new product' : 'Add new service');
+  document.getElementById('addbtn').textContent = editing ? 'Save changes' : (type === 'products' ? 'Add new product' : type === 'faqs' ? 'Add new FAQ' : 'Add new service');
+  const isFaq = type === 'faqs';
+  document.querySelectorAll('.add .xf').forEach(x => { x.hidden = isFaq; });
+  document.getElementById('fn').placeholder = isFaq ? 'Question' : 'Name';
+  document.getElementById('fn').setAttribute('aria-label', isFaq ? 'Question' : 'Name');
+  document.getElementById('fd').placeholder = isFaq ? 'Answer' : 'Short description';
+  document.getElementById('fd').setAttribute('aria-label', isFaq ? 'Answer' : 'Description');
   document.getElementById('cancelbtn').hidden = !editing;
 }
 let prevUrl = '';
@@ -645,7 +781,7 @@ function refreshFile() {
   if (prevUrl) { URL.revokeObjectURL(prevUrl); prevUrl = ''; }
   let src = '', label = 'No file chosen';
   if (f) { prevUrl = URL.createObjectURL(f); src = prevUrl; label = f.name; }
-  else if (editing && editing.image && !rm && /^[0-9a-f]{32}$/.test(editing.image)) { src = '/_blob/' + editing.image; label = 'Current picture'; }
+  else if (editing && editing.image && !rm && imgSrc(editing.image)) { src = imgSrc(editing.image); label = 'Current picture'; }
   img.hidden = !src; if (src) img.src = src; else img.removeAttribute('src');
   nm.textContent = label;
   const has = !!src;
@@ -694,16 +830,17 @@ document.querySelectorAll('.ptype [data-type]').forEach(b => b.addEventListener(
 document.getElementById('addbtn').addEventListener('click', async () => {
   const msg = document.getElementById('msg');
   const v = id => document.getElementById(id).value.trim();
+  const isFaq = document.getElementById('ftype').value === 'faqs';
   const name = v('fn');
-  if (!name) { msg.textContent = 'Add a name first.'; return; }
-  const link = v('fl'), site = v('fs');
+  if (!name) { msg.textContent = isFaq ? 'Add a question first.' : 'Add a name first.'; return; }
+  const link = isFaq ? '' : v('fl'), site = isFaq ? '' : v('fs');
   if (link && !/^https:\/\//.test(link)) { msg.textContent = 'The Razorpay link must start with https://'; return; }
   if (site && !/^https:\/\//.test(site)) { msg.textContent = 'The website link must start with https://'; return; }
-  const coll = document.getElementById('ftype').value === 'products' ? 'products' : 'services';
+  const ftv = document.getElementById('ftype').value;
+  const coll = ftv === 'products' ? 'products' : ftv === 'faqs' ? 'faqs' : 'services';
   const wasEditing = !!editing;
-  if (!db && typeof claude !== 'undefined') { try { db = await claude.use('db'); } catch (e) {} }
   if (!db) { msg.textContent = 'Could not save: the list is not connected. Open this page from its Claude link and sign in.'; return; }
-  const file = document.getElementById('ffile').files[0];
+  const file = isFaq ? null : document.getElementById('ffile').files[0];
   const oldImage = editing ? (editing.image || '') : '';
   let image = oldImage;
   if (document.getElementById('frm').checked) image = '';
@@ -711,23 +848,27 @@ document.getElementById('addbtn').addEventListener('click', async () => {
     if (file) {
       if (!file.type.startsWith('image/')) { msg.textContent = 'Please choose a picture file.'; return; }
       if (file.size > 5 * 1024 * 1024) { msg.textContent = 'Please choose a picture under 5 MB.'; return; }
-      const assetsApi = await claude.use('assets');
-      const up = await assetsApi.upload(file);
-      if (!/^[0-9a-f]{32}$/.test(up.id || '')) { msg.textContent = 'The picture could not be saved.'; return; }
-      image = up.id;
+      if (db.local || typeof claude === 'undefined') {
+        image = await fileToDataUrl(file);
+      } else {
+        const assetsApi = await claude.use('assets');
+        const up = await assetsApi.upload(file);
+        if (!/^[0-9a-f]{32}$/.test(up.id || '')) { msg.textContent = 'The picture could not be saved.'; return; }
+        image = up.id;
+      }
     }
-    const data = { name, price: v('fp'), tag: v('ft'), color: document.getElementById('fc').value, link, site, image, desc: v('fd').slice(0, 400), order: editing ? editing.order : Date.now() };
+    const data = isFaq ? { name, desc: v('fd').slice(0, 1000), order: editing ? editing.order : Date.now() } : { name, price: v('fp'), tag: v('ft'), color: document.getElementById('fc').value, link, site, image, desc: v('fd').slice(0, 400), order: editing ? editing.order : Date.now() };
     if (wasEditing && editing.coll !== coll) {
       await db.doc(editing.coll + '/' + editing.id).delete();
       await db.doc(coll + '/' + editing.id).set(data);
     } else if (wasEditing) {
       await db.doc(coll + '/' + editing.id).set(data);
     } else {
-      await db.doc(coll + '/' + (coll === 'products' ? 'p' : 's') + Date.now().toString(36)).set(data);
+      await db.doc(coll + '/' + (coll === 'products' ? 'p' : coll === 'faqs' ? 'f' : 's') + Date.now().toString(36)).set(data);
     }
     editing = null; clearForm();
-    if (oldImage && oldImage !== image) { try { const a = typeof claude === 'undefined' ? null : await claude.use('assets'); if (a) await a.delete(oldImage); } catch (e) {} }
-    msg.textContent = (wasEditing ? 'Saved in ' : 'Added to ') + (coll === 'products' ? 'Products' : 'Services') + '.';
+    if (oldImage && oldImage !== image && /^[0-9a-f]{32}$/.test(oldImage)) { try { const a = typeof claude === 'undefined' ? null : await claude.use('assets'); if (a) await a.delete(oldImage); } catch (e) {} }
+    msg.textContent = (wasEditing ? 'Saved in ' : 'Added to ') + (coll === 'products' ? 'Products' : coll === 'faqs' ? 'FAQs' : 'Services') + '.';
     setMode();
   } catch (e) { console.error(e); msg.textContent = 'Could not save' + (e && e.message ? ': ' + e.message : '') + '. Please try again.'; }
 });
