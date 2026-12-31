@@ -321,7 +321,7 @@ if (!GA_ID.includes('XXXX')) {
       <h2 class="faqcat">General</h2>
       <div class="faq">
         <details open><summary>What does NovaTech do?</summary><p>We build websites, web apps and mobile apps, create custom AI agents and automations, design banners and graphics, and teach Python and practical AI.</p></details>
-        <details><summary>Where is NovaTech based?</summary><p>We are based in Mumbai, Maharashtra, and work with clients remotely as well.</p></details>
+        <details><summary>Where is NovaTech based?</summary><p>We are based in Virar, Maharashtra, and work with clients remotely as well.</p></details>
         <details><summary>How do I get started?</summary><p>Message us on WhatsApp or use the contact form. Tell us what you need and we reply with next steps.</p></details>
         <details><summary>Do you work with small businesses and individuals?</summary><p>Yes. We take on projects for individuals, students, start-ups and established businesses.</p></details>
         <details><summary>How do we communicate during a project?</summary><p>Mostly on WhatsApp, email and calls. We share progress as the work moves along so you always know where things stand.</p></details>
@@ -705,6 +705,38 @@ function renderAll() {
   hpstatus.textContent = prod === null ? 'Loading products…' : (pr.length ? '' : 'No products yet.');
   mstatus.textContent = (svc === null || prod === null || faqs === null) ? 'Loading…' : ((sv.length + pr.length + fq.length) ? '' : 'Nothing added yet.');
 }
+/* Shared online list (Supabase). Paste your project URL and anon key here to share the Manage list with everyone. */
+const SUPABASE_URL = 'https://glbgfxzuvxsqvsvjqlpm.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdsYmdmeHp1dnhzcXZzdmpxbHBtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg2Mjk1MzEsImV4cCI6MjExNDIwNTUzMX0.Tta1tOThF-aes5vl5rZ10N6hOobMYLmX6RuB4_BCHiQ';
+function makeRemoteDb() {
+  const base = SUPABASE_URL.replace(/\/+$/, '') + '/rest/v1/catalogue';
+  const H = { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json' };
+  const subs = {}, cache = {};
+  const q = (c, id) => '?coll=eq.' + encodeURIComponent(c) + (id ? '&id=eq.' + encodeURIComponent(id) : '');
+  const check = async r => { if (!r.ok) { let t = ''; try { t = (await r.json()).message || ''; } catch (e) {} throw new Error(t || ('Online list error ' + r.status)); } return r; };
+  async function pull(c) {
+    const r = await check(await fetch(base + q(c) + '&select=id,data', { headers: H, cache: 'no-store' }));
+    const rows = await r.json();
+    cache[c] = {}; rows.forEach(x => { cache[c][x.id] = x.data; });
+    const snap = { docs: rows.map(x => ({ id: x.id, data: () => x.data })) };
+    (subs[c] || []).forEach(f => f(snap));
+  }
+  const refresh = c => pull(c).catch(() => {});
+  setInterval(() => Object.keys(subs).forEach(refresh), 10000);
+  return {
+    remote: true,
+    collection: c => ({ onSnapshot: f => { (subs[c] = subs[c] || []).push(f); refresh(c); } }),
+    doc: path => {
+      const [c, id] = path.split('/');
+      const put = async data => { await check(await fetch(base, { method: 'POST', headers: Object.assign({ Prefer: 'resolution=merge-duplicates,return=minimal' }, H), body: JSON.stringify([{ coll: c, id, data }]) })); await pull(c); };
+      return {
+        set: put,
+        update: async data => { if (!cache[c]) await pull(c); await put(Object.assign({}, cache[c] && cache[c][id], data)); },
+        delete: async () => { await check(await fetch(base + q(c, id), { method: 'DELETE', headers: H })); await pull(c); }
+      };
+    }
+  };
+}
 /* Saves in this browser when the page is not opened from its Claude link */
 function makeLocalDb() {
   const KEY = 'novatech-catalogue-v1', subs = {};
@@ -745,6 +777,7 @@ async function boot() {
   if (typeof claude !== 'undefined') {
     try { db = await claude.use('db'); } catch (e) {}
   }
+  if (!db && SUPABASE_URL && SUPABASE_KEY) { try { db = makeRemoteDb(); } catch (e) { db = null; } }
   if (!db) { try { db = makeLocalDb(); } catch (e) { db = null; } }
   {
     if (db) {
@@ -848,7 +881,7 @@ document.getElementById('addbtn').addEventListener('click', async () => {
     if (file) {
       if (!file.type.startsWith('image/')) { msg.textContent = 'Please choose a picture file.'; return; }
       if (file.size > 5 * 1024 * 1024) { msg.textContent = 'Please choose a picture under 5 MB.'; return; }
-      if (db.local || typeof claude === 'undefined') {
+      if (db.local || db.remote || typeof claude === 'undefined') {
         image = await fileToDataUrl(file);
       } else {
         const assetsApi = await claude.use('assets');
